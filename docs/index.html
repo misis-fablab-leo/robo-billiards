@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a27">
+  <meta name="description" content="Демонстратор алгоритма управления RoboBilliards V5">
+  <title>RoboBilliards — симулятор управления</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a class="wordmark" href="https://github.com/misis-fablab-leo/robo-billiards#readme" aria-label="RoboBilliards — к документации"><span class="mark">RB</span><span>ROBO<span class="slash">/</span>BILLIARDS</span></a>
+      <span class="tag">V5 SIGNAL SIMULATOR</span>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">НИТУ МИСИС · ПРИКЛАДНАЯ ЭЛЕКТРОНИКА И ПРОГРАММИРОВАНИЕ</p>
+        <h1 id="page-title">Управляй <span>сигналом.</span></h1>
+        <p class="lede">Интерактивная модель джойстика, двухмоторного микшера и цикла удара из прошивки RoboBilliards V5.</p>
+      </div>
+      <div class="simulation-note"><span class="pulse-dot"></span><div><strong>Только симуляция</strong><small>Без сети и физического подключения</small></div></div>
+    </section>
+
+    <section class="dashboard" aria-label="Панель симулятора">
+      <div class="console">
+        <div class="console-heading">
+          <div><p class="eyebrow">CONTROL DECK / 01</p><h2>Пульт оператора</h2></div>
+          <div class="phase-badge" id="phaseBadge"><span></span><b id="phaseLabel">DISARMED</b></div>
+        </div>
+
+        <div class="drive-layout">
+          <div class="joystick-column">
+            <div class="control-label"><span>DRIVE INPUT</span><span class="tiny-chip">RADIAL</span></div>
+            <div class="joystick" id="joystick" role="application" aria-label="Виртуальный джойстик. Нажмите и перетаскивайте, чтобы двигаться." tabindex="0">
+              <span class="axis axis-x"></span><span class="axis axis-y"></span>
+              <span class="ring ring-inner"></span><span class="ring ring-outer"></span>
+              <span class="center-dot"></span><span class="knob" id="knob"><i></i></span>
+              <span class="axis-label north">ВПЕРЁД</span><span class="axis-label south">НАЗАД</span><span class="axis-label east">ПРАВО</span><span class="axis-label west">ЛЕВО</span>
+            </div>
+            <div class="vector-readout"><span>ВЕКТОР</span><output id="vector">x 0 · y 0</output></div>
+            <div class="arm-row"><span class="arm-led" id="armLed"></span><span id="armText">Привод не вооружён</span><button class="arm-button" id="armButton" type="button">ARM</button></div>
+          </div>
+
+          <div class="drive-output">
+            <div class="control-label"><span>MOTOR OUTPUT</span><span class="tiny-chip">PWM / 8 BIT</span></div>
+            <div class="motor-card" id="leftCard">
+              <div class="motor-head"><span class="motor-icon">L</span><div><b>ЛЕВОЕ КОЛЕСО</b><small>GPIO 21 / 20 · 5 кГц</small></div><output id="leftValue">0</output></div>
+              <div class="meter"><span class="zero-mark"></span><i id="leftBar"></i></div>
+              <div class="motor-foot"><span id="leftDirection">СТОП</span><span>−255 <span class="muted">/</span> +255</span></div>
+            </div>
+            <div class="motor-card" id="rightCard">
+              <div class="motor-head"><span class="motor-icon orange">R</span><div><b>ПРАВОЕ КОЛЕСО</b><small>GPIO 10 / 9 · 5 кГц</small></div><output id="rightValue">0</output></div>
+              <div class="meter"><span class="zero-mark"></span><i id="rightBar"></i></div>
+              <div class="motor-foot"><span id="rightDirection">СТОП</span><span>−255 <span class="muted">/</span> +255</span></div>
+            </div>
+            <div class="signal-footnote"><span class="signal-line"></span><span>Плавный ход: +16 / −30 PWM за 5 мс</span></div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <div class="action-copy"><span class="eyebrow">STRIKER / SG90</span><strong id="shotCaption">Кий в положении покоя <span>35°</span></strong><div class="mechanism-mini" id="mechanismMini"><span class="mini-label">КИНЕМАТИКА · УСЛОВНО</span><svg viewBox="0 0 220 70" role="img" aria-label="Условная анимация хода сервопривода от 35 до 130 градусов"><path d="M10 58H208" stroke="#44627a" stroke-width="2"/><rect x="31" y="33" width="44" height="25" rx="6" fill="#184268" stroke="#6db9f1" stroke-width="2"/><circle cx="61" cy="42" r="9" fill="#f07836"/><line class="servo-arm" id="servoArm" x1="61" y1="42" x2="124" y2="42" stroke="#e9f2fb" stroke-width="6" stroke-linecap="round"/><circle class="mini-ball" id="miniBall" cx="171" cy="46" r="12" fill="#f07836"/><path d="M119 18A53 53 0 0 1 101 54" fill="none" stroke="#67859e" stroke-width="1.5" stroke-dasharray="3 4"/><text x="26" y="18" fill="#90a9bf" font-size="8">SG90 · ОСЬ</text></svg></div></div>
+          <div class="action-buttons"><button class="fire-button" id="fireButton" type="button" disabled><span class="fire-icon">↗</span><span><b>FIRE</b><small id="fireHint">Сначала нажмите ARM</small></span></button><button class="stop-button" id="stopButton" type="button"><span>■</span> STOP</button></div>
+        </div>
+      </div>
+
+      <aside class="side-column">
+        <figure class="robot-card">
+          <div class="card-kicker"><span>HARDWARE / PHOTO</span><span>LOW PLATFORM</span></div>
+          <div class="photo-wrap">
+            <img src="assets/robot-hero.jpg" alt="Собранный робот RoboBilliards: синие и оранжевые детали, направляющая и сервоприводный кий">
+            <svg class="photo-annotations" viewBox="0 0 1000 1000" role="img" aria-label="Аннотации: клешня, сервопривод и кий, электроника и база LOW">
+              <g class="callout"><path d="M145 690L280 765"/><circle cx="280" cy="765" r="7"/><rect x="28" y="640" width="155" height="42" rx="8"/><text x="43" y="667">КЛЕШНЯ</text></g>
+              <g class="callout orange-line"><path d="M800 430L430 555"/><circle cx="430" cy="555" r="7"/><rect x="770" y="380" width="190" height="42" rx="8"/><text x="785" y="407">SG90 + КИЙ</text></g>
+              <g class="callout"><path d="M820 780L610 590"/><circle cx="610" cy="590" r="7"/><rect x="790" y="750" width="170" height="42" rx="8"/><text x="805" y="777">ПЛАТА / ESP32</text></g>
+              <g class="callout orange-line"><path d="M200 205L750 735"/><circle cx="750" cy="735" r="7"/><rect x="30" y="160" width="165" height="42" rx="8"/><text x="45" y="187">БАЗА LOW</text></g>
+            </svg>
+          </div>
+          <figcaption>Собранный прототип · компоненты отмечены выносками</figcaption>
+        </figure>
+
+        <section class="calibration" aria-labelledby="calibration-title">
+          <div class="section-heading"><div><p class="eyebrow">TUNING / LOCAL ONLY</p><h2 id="calibration-title">Калибровка</h2></div><span class="gear">◌</span></div>
+          <label class="range-row"><span><b>Трим левого колеса</b><output id="trimLOut">100%</output></span><input id="trimL" type="range" min="70" max="130" value="100" aria-label="Трим левого колеса"></label>
+          <label class="range-row"><span><b>Трим правого колеса</b><output id="trimROut">100%</output></span><input id="trimR" type="range" min="70" max="130" value="100" aria-label="Трим правого колеса"></label>
+          <label class="range-row"><span><b>Чувствительность</b><output id="expoOut">1.50×</output></span><input id="expo" type="range" min="100" max="220" value="150" aria-label="Экспоненциальная чувствительность"></label>
+          <label class="range-row"><span><b>Минимальный PWM</b><output id="floorOut">80</output></span><input id="floor" type="range" min="0" max="140" value="80" aria-label="Минимальный PWM для компенсации трения"></label>
+          <div class="calibration-foot"><span>Мёртвая зона стика</span><b>5,5%</b><span>V5 · фиксированная</span></div>
+          <p class="fineprint"><b>Локальная настройка симулятора.</b> ARM здесь только включает виртуальный пульт и никуда не отправляет команду. В V5 ARM подтверждается ESP32 по WebSocket. Тримы (70–130%) и экспонента (100–220%) в прошивке сохраняются в Preferences; здесь ползунки их не меняют. Минимальный PWM — только наглядный подбор: в V5 четыре отдельные константы, по умолчанию 80.</p>
+        </section>
+
+        <section class="signal-card" aria-label="Состояние симуляции">
+          <div class="signal-title"><span class="pulse-dot"></span><b>SIMULATION STATUS</b></div>
+          <div class="signal-state"><span>Режим</span><strong>Локальный</strong></div>
+          <div class="signal-state"><span>ESP32 / WebSocket</span><strong class="inactive">Не подключён</strong></div>
+          <div class="signal-state"><span>Угол сервопривода</span><strong id="servoAngle">35° / REST</strong></div>
+          <div class="signal-state"><span>Состояние безопасности</span><strong id="safetyState">STOP READY</strong></div>
+        </section>
+      </aside>
+    </section>
+
+    <section class="how-it-works">
+      <div><p class="eyebrow">MODEL NOTES</p><h2>Что именно моделируется</h2></div>
+      <p>Координаты стика проходят через радиальную мёртвую зону и экспоненту, затем дифференциальный микшер распределяет сигнал между колёсами. PWM проходит через компенсацию стартового трения и фиксированный шаг изменения раз в 5 мс. FIRE запускает временной автомат SG90.</p>
+      <p class="caution">Симулятор показывает команды и таймеры, а не физику движения: он не оценивает массу, сцепление, просадку питания, скорость или траекторию шара. ARM, калибровки и STOP работают только в этой странице; соединения с ESP32 нет.</p>
+    </section>
+
+    <footer><span>ROBOBILLIARDS · НИТУ МИСИС</span><a href="https://github.com/misis-fablab-leo/robo-billiards#readme">Читать документацию проекта ↗</a></footer>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>

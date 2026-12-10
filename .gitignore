@@ -1,0 +1,27 @@
+# OS and archive metadata
+.DS_Store
+._*
+__MACOSX/
+
+# Local secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+*credentials*.json
+
+# Temporary and generated files
+*.tmp
+*.swp
+*.bak
+*.log
+.pio/
+build/
+dist/
+node_modules/
+
+# Original V5 source and ZIP contain a fixed local AP password; preserve locally only.
+firmware/RoboBilliards_V5.ino
+source-materials/RoboBilliards-original.zip

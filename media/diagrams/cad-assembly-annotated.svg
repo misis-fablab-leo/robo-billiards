@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Аннотированная CAD-сборка RoboBilliards</title>
+  <desc id="desc">Исходный CAD-скриншот с выносками к клешне, базе LOW, колёсам, электромоторам и модулю ударного механизма.</desc>
+  <defs>
+    <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0c1722" stop-opacity=".94"/><stop offset="1" stop-color="#0c1722" stop-opacity="0"/></linearGradient>
+    <marker id="pin" markerWidth="10" markerHeight="10" refX="5" refY="5"><circle cx="5" cy="5" r="3.5" fill="#ff8a45" stroke="#fff" stroke-width="1.5"/></marker>
+    <style>text{font-family:Arial,Helvetica,sans-serif}.call{fill:none;stroke:#f07836;stroke-width:2}.tag{fill:#0c1722;fill-opacity:.92;stroke:#ff9b61;stroke-width:1}.label{fill:#fff;font-size:15px;font-weight:700;letter-spacing:.7px}</style>
+  </defs>
+  <rect width="1600" height="1000" rx="30" fill="#0c1722"/>
+  <image href="../photos/cad-assembly.jpg" x="65" y="170" width="1470" height="814" preserveAspectRatio="xMidYMid meet"/>
+  <rect x="65" y="35" width="1470" height="150" fill="url(#shade)"/>
+  <text x="80" y="70" fill="#f07836" font-size="14" font-weight="700" letter-spacing="3">01 / CAD · ПЕРСПЕКТИВА</text>
+  <text x="80" y="124" fill="#f4f7fa" font-size="32" font-weight="700">Компоновка RoboBilliards LOW</text>
+  <text x="1518" y="123" fill="#9fb3c5" font-size="14" text-anchor="end">Исходный скриншот модели · без подмены на рендер</text>
+  <g>
+    <path d="M183 806L251 729" class="call" marker-end="url(#pin)"/><rect x="89" y="806" width="181" height="36" rx="8" class="tag"/><text x="103" y="830" class="label">КЛЕШНЯ</text>
+    <path d="M419 280L390 486" class="call" marker-end="url(#pin)"/><rect x="330" y="220" width="238" height="36" rx="8" class="tag"/><text x="344" y="244" class="label">МОТОРНЫЙ УЗЕЛ</text>
+    <path d="M734 269L754 537" class="call" marker-end="url(#pin)"/><rect x="638" y="211" width="238" height="36" rx="8" class="tag"/><text x="652" y="235" class="label">НИЗКАЯ ПЛАТФОРМА</text>
+    <path d="M1215 322L1370 645" class="call" marker-end="url(#pin)"/><rect x="1108" y="257" width="187" height="36" rx="8" class="tag"/><text x="1122" y="281" class="label">КОЛЕСО N20</text>
+  </g>
+</svg>

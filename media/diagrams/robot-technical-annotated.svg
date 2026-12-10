@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Электроника собранного робота RoboBilliards</title>
+  <desc id="desc">Оригинальная фотография собранной платформы с выносками к ESP32-C3, модулю TC1508, клеммам и выключателю.</desc>
+  <defs>
+    <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0c1722" stop-opacity=".96"/><stop offset="1" stop-color="#0c1722" stop-opacity="0"/></linearGradient>
+    <marker id="bluePin" markerWidth="10" markerHeight="10" refX="5" refY="5"><circle cx="5" cy="5" r="3.5" fill="#68b9f1" stroke="#fff" stroke-width="1.5"/></marker>
+    <marker id="orangePin" markerWidth="10" markerHeight="10" refX="5" refY="5"><circle cx="5" cy="5" r="3.5" fill="#ff8a45" stroke="#fff" stroke-width="1.5"/></marker>
+    <style>text{font-family:Arial,Helvetica,sans-serif}.blue{fill:none;stroke:#68b9f1;stroke-width:2}.orange{fill:none;stroke:#f07836;stroke-width:2}.tag{fill:#0c1722;fill-opacity:.93;stroke-width:1}.label{fill:#fff;font-size:15px;font-weight:700;letter-spacing:.7px}</style>
+  </defs>
+  <rect width="1600" height="1000" rx="30" fill="#0c1722"/>
+  <image href="../photos/robot-electronics.jpg" x="65" y="170" width="750" height="790" preserveAspectRatio="xMidYMid meet"/>
+  <rect x="65" y="35" width="1470" height="150" fill="url(#shade)"/>
+  <text x="80" y="70" fill="#f07836" font-size="14" font-weight="700" letter-spacing="3">02 / ПРОТОТИП · ЭЛЕКТРОНИКА НА БОРТУ</text>
+  <text x="80" y="124" fill="#f4f7fa" font-size="32" font-weight="700">Сигнальная часть на реальной сборке</text>
+  <text x="1518" y="123" fill="#9fb3c5" font-size="14" text-anchor="end">Крупный план прототипа</text>
+  <g>
+    <path d="M1030 230L450 500" class="blue" marker-end="url(#bluePin)"/><rect x="1020" y="194" width="249" height="36" rx="8" class="tag" stroke="#68b9f1"/><text x="1034" y="218" class="label">ESP32-C3 SUPER MINI</text>
+    <path d="M1030 350L405 380" class="orange" marker-end="url(#orangePin)"/><rect x="1020" y="314" width="179" height="36" rx="8" class="tag" stroke="#f07836"/><text x="1034" y="338" class="label">ДРАЙВЕР TC1508</text>
+    <path d="M1030 470L325 550" class="blue" marker-end="url(#bluePin)"/><rect x="1020" y="434" width="171" height="36" rx="8" class="tag" stroke="#68b9f1"/><text x="1034" y="458" class="label">КЛЕММЫ / ПИТАНИЕ</text>
+    <path d="M1030 590L380 610" class="orange" marker-end="url(#orangePin)"/><rect x="1020" y="554" width="157" height="36" rx="8" class="tag" stroke="#f07836"/><text x="1034" y="578" class="label">ВЫКЛЮЧАТЕЛЬ</text>
+    <path d="M1030 710L505 520" class="blue" marker-end="url(#bluePin)"/><rect x="1020" y="674" width="210" height="36" rx="8" class="tag" stroke="#68b9f1"/><text x="1034" y="698" class="label">КОНДЕНСАТОР</text>
+  </g>
+  <rect x="1020" y="804" width="440" height="84" rx="14" fill="#132536" stroke="#344e63"/>
+  <text x="1044" y="840" fill="#d9e3ea" font-size="14" font-weight="700">СБОРКА · УПРАВЛЕНИЕ · ПИТАНИЕ</text>
+  <text x="1044" y="866" fill="#9fb3c5" font-size="13">Маркировка платы видна на фото; силовая разводка не реконструировалась.</text>
+</svg>

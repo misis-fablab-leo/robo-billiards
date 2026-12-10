@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Ударный механизм RoboBilliards: геометрия и ход</title>
+  <desc id="desc">Реальный боковой CAD-вид робота с выносками и три условных положения механизма: покой, удар и возврат.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0c1722"/><stop offset="1" stop-color="#182b3b"/></linearGradient>
+    <clipPath id="cadClip"><rect x="55" y="150" width="830" height="500" rx="20"/></clipPath>
+    <marker id="orangeArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5 0 10z" fill="#ff8a45"/></marker>
+    <marker id="blueArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5 0 10z" fill="#68b9f1"/></marker>
+    <style>text{font-family:Arial,Helvetica,sans-serif}.label{font-size:15px;font-weight:700;letter-spacing:1px}.labelSmall{font-size:13px;font-weight:700;letter-spacing:.7px}.note{font-size:14px}.leader{fill:none;stroke:#e8f0f5;stroke-width:2}.dot{fill:#ff8a45;stroke:#fff;stroke-width:2}.panel{fill:#142435;stroke:#344e63;stroke-width:1.5}.cue{stroke:#edf4f8;stroke-width:8;stroke-linecap:round}.ghost{stroke:#ff8a45;stroke-width:5;stroke-linecap:round;stroke-dasharray:7 7}</style>
+  </defs>
+  <rect width="1600" height="900" rx="30" fill="url(#bg)"/>
+  <path d="M48 112H1552" stroke="#344b5e"/>
+  <text x="58" y="62" fill="#f07836" font-size="16" font-weight="700" letter-spacing="3">01 / МЕХАНИКА</text>
+  <text x="58" y="96" fill="#f3f7fa" font-size="30" font-weight="700">Ударная голова: от CAD к движению</text>
+  <text x="1540" y="65" fill="#91a8ba" font-size="14" text-anchor="end">Механизм показан по загруженной боковой CAD-визуализации</text>
+
+  <g clip-path="url(#cadClip)"><image href="../photos/cad-side-view.jpg" x="55" y="150" width="830" height="500" preserveAspectRatio="xMidYMid meet"/></g>
+  <rect x="55" y="150" width="830" height="500" rx="20" fill="none" stroke="#5d7890" stroke-width="2"/>
+  <rect x="76" y="169" width="232" height="32" rx="16" fill="#0c1722" fill-opacity=".87"/>
+  <text x="94" y="191" fill="#d6e0e8" font-size="12" font-weight="700" letter-spacing="1.5">CAD · БОКОВАЯ ПРОЕКЦИЯ</text>
+  <g>
+    <path d="M143 243L266 278" class="leader"/><circle cx="266" cy="278" r="6" class="dot"/>
+    <rect x="77" y="213" width="162" height="32" rx="7" fill="#0c1722" fill-opacity=".94"/><text x="91" y="235" fill="#fff" class="label">СЕРВО SG90</text>
+    <path d="M206 324L303 363" class="leader"/><circle cx="303" cy="363" r="6" class="dot"/>
+    <rect x="74" y="295" width="206" height="32" rx="7" fill="#0c1722" fill-opacity=".94"/><text x="88" y="317" fill="#fff" class="label">ОСЬ / РЫЧАГ</text>
+    <path d="M497 235L467 368" class="leader"/><circle cx="467" cy="368" r="6" class="dot"/>
+    <rect x="441" y="199" width="166" height="32" rx="7" fill="#0c1722" fill-opacity=".94"/><text x="455" y="221" fill="#fff" class="label">КИЙ / ТЯГА</text>
+    <path d="M220 544L151 477" class="leader"/><circle cx="151" cy="477" r="6" class="dot"/>
+    <rect x="77" y="544" width="280" height="32" rx="7" fill="#0c1722" fill-opacity=".94"/><text x="91" y="566" fill="#fff" class="labelSmall">КЛЕШНЯ-НАПРАВЛЯЮЩАЯ</text>
+    <path d="M419 583L430 545" class="leader"/><circle cx="430" cy="545" r="6" class="dot"/>
+    <rect x="350" y="584" width="155" height="32" rx="7" fill="#0c1722" fill-opacity=".94"/><text x="364" y="606" fill="#ffb27f" class="label">ШАР · 40 ММ*</text>
+  </g>
+  <text x="73" y="633" fill="#8299ab" font-size="12">* Размер шара — из правил игры; шар в CAD проиллюстрирован как позиция контакта.</text>
+
+  <text x="943" y="158" fill="#f07836" font-size="14" font-weight="700" letter-spacing="2">ЦИКЛ SG90 · КОМАНДА V5</text>
+  <g transform="translate(930 188)">
+    <g transform="translate(0 0)">
+      <rect width="205" height="430" rx="18" class="panel"/><text x="22" y="42" fill="#7bc7ff" font-size="13" font-weight="700" letter-spacing="1.2">01 / ПОКОЙ</text><text x="22" y="74" fill="#f3f7fa" font-size="27" font-weight="700">35°</text>
+      <path d="M28 312H179" stroke="#33526c" stroke-width="2"/><path d="M42 195V312H70V250H166V312H187V195" fill="none" stroke="#ff8a45" stroke-width="9" stroke-linejoin="round"/>
+      <rect x="40" y="231" width="48" height="40" rx="8" fill="#154c79" stroke="#68b9f1" stroke-width="2"/><circle cx="65" cy="249" r="9" fill="#ff8a45"/><circle cx="65" cy="249" r="3" fill="#f3f7fa"/><path d="M65 249H130" class="cue"/><circle cx="154" cy="249" r="15" fill="#ff9a54" stroke="#ffe0cc" stroke-width="2"/>
+      <path d="M105 228A45 45 0 0 1 124 209" fill="none" stroke="#718ba0" stroke-dasharray="3 5"/>
+      <text x="22" y="359" fill="#bbcad5" class="note">Кий отведён.</text><text x="22" y="384" fill="#8299ab" class="note">Шар готов к контакту.</text>
+    </g>
+    <g transform="translate(225 0)">
+      <rect width="205" height="430" rx="18" fill="#2a211e" stroke="#f07836" stroke-width="2"/><text x="22" y="42" fill="#ffad78" font-size="13" font-weight="700" letter-spacing="1.2">02 / УДАР</text><text x="22" y="74" fill="#fff3eb" font-size="27" font-weight="700">130°</text>
+      <path d="M28 312H179" stroke="#33526c" stroke-width="2"/><path d="M42 195V312H70V250H166V312H187V195" fill="none" stroke="#ff8a45" stroke-width="9" stroke-linejoin="round"/>
+      <rect x="40" y="231" width="48" height="40" rx="8" fill="#154c79" stroke="#68b9f1" stroke-width="2"/><circle cx="65" cy="249" r="9" fill="#ff8a45"/><circle cx="65" cy="249" r="3" fill="#f3f7fa"/><path d="M65 249L116 199" class="cue"/><path d="M65 249H130" class="ghost"/><circle cx="144" cy="221" r="15" fill="#ff9a54" stroke="#ffe0cc" stroke-width="2"/><path d="M122 198L140 214" stroke="#ff8a45" stroke-width="3" marker-end="url(#orangeArrow)"/>
+      <text x="22" y="359" fill="#f3d0bb" class="note">Ход вперёд: 280 мс.</text><text x="22" y="384" fill="#bc9680" class="note">Кий ударяет шар.</text>
+    </g>
+    <g transform="translate(450 0)">
+      <rect width="205" height="430" rx="18" class="panel"/><text x="22" y="42" fill="#7bc7ff" font-size="13" font-weight="700" letter-spacing="1.2">03 / ВОЗВРАТ</text><text x="22" y="74" fill="#f3f7fa" font-size="27" font-weight="700">35°</text>
+      <path d="M28 312H179" stroke="#33526c" stroke-width="2"/><path d="M42 195V312H70V250H166V312H187V195" fill="none" stroke="#ff8a45" stroke-width="9" stroke-linejoin="round"/>
+      <rect x="40" y="231" width="48" height="40" rx="8" fill="#154c79" stroke="#68b9f1" stroke-width="2"/><circle cx="65" cy="249" r="9" fill="#ff8a45"/><circle cx="65" cy="249" r="3" fill="#f3f7fa"/><path d="M65 249H130" class="cue"/><path d="M65 249L116 199" class="ghost"/><circle cx="168" cy="227" r="15" fill="#ff9a54" stroke="#ffe0cc" stroke-width="2"/><path d="M115 208L78 240" fill="none" stroke="#68b9f1" stroke-width="3" marker-end="url(#blueArrow)"/>
+      <text x="22" y="359" fill="#bbcad5" class="note">Возврат: 280 мс.</text><text x="22" y="384" fill="#8299ab" class="note">Затем пауза 30 мс.</text>
+    </g>
+  </g>
+  <path d="M944 672H1540" stroke="#344b5e"/>
+  <text x="944" y="711" fill="#d9e3ea" font-size="15" font-weight="700">Условная кинематическая схема</text>
+  <text x="944" y="739" fill="#91a8ba" font-size="14">Положение рычага и наконечника показывает направление цикла, не монтажный размер.</text>
+  <text x="944" y="764" fill="#91a8ba" font-size="14">Форма клешни и компоновка слева взяты из CAD; движения — из углов и таймеров V5.</text>
+  <text x="58" y="842" fill="#6f879b" font-size="13" letter-spacing="1">Угол на выходе серво — команда прошивки. Фактический ход зависит от тяги и настройки механизма.</text>
+</svg>

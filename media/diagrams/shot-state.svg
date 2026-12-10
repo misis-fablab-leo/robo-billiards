@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 650" role="img" aria-labelledby="title desc">
+  <title id="title">Состояния ударного механизма V5</title>
+  <desc id="desc">BOOTING переходит в READY, затем цикл выстрела идёт через FORWARD, RETURNING и COOLDOWN обратно в READY. STOP останавливает моторы, снимает armed, но не перезапускает BOOTING.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0c1722"/><stop offset="1" stop-color="#172b3b"/></linearGradient>
+    <marker id="blueArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5 0 10z" fill="#68b9f1"/></marker>
+    <marker id="orangeArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5 0 10z" fill="#ff8a45"/></marker>
+    <marker id="redArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5 0 10z" fill="#e57468"/></marker>
+    <style>text{font-family:Arial,Helvetica,sans-serif}.state{fill:#132536;stroke:#4c657b;stroke-width:2}.safety{fill:#2e2022;stroke:#d36962;stroke-width:2}.name{fill:#f4f7fa;font-size:18px;font-weight:700;letter-spacing:.5px}.time{fill:#b5c5d1;font-size:14px}.edge{fill:#aebdca;font-size:13px;font-weight:700}.small{fill:#9db1c1;font-size:14px}</style>
+  </defs>
+  <rect width="1600" height="650" rx="30" fill="url(#bg)"/>
+  <text x="56" y="58" fill="#f07836" font-size="15" font-weight="700" letter-spacing="3">04 / ЛОГИКА</text>
+  <text x="56" y="103" fill="#f4f7fa" font-size="31" font-weight="700">Удар — конечный автомат, не магия задержки</text>
+  <text x="1540" y="65" fill="#91a8ba" font-size="14" text-anchor="end">Сверено с updateShot(), safetyStop() и cancelShot() в V5</text>
+  <path d="M54 132H1544" stroke="#344b5e"/>
+
+  <g>
+    <rect x="55" y="203" width="205" height="116" rx="18" class="state"/><text x="157" y="247" text-anchor="middle" class="name">BOOTING</text><text x="157" y="278" text-anchor="middle" class="time">400 мс</text>
+    <rect x="350" y="203" width="205" height="116" rx="18" fill="#153554" stroke="#68b9f1" stroke-width="2"/><text x="452" y="247" text-anchor="middle" class="name">READY</text><text x="452" y="278" text-anchor="middle" fill="#b5dfff" font-size="14">ARM + FIRE</text>
+    <rect x="645" y="203" width="205" height="116" rx="18" fill="#33271f" stroke="#f07836" stroke-width="2"/><text x="747" y="247" text-anchor="middle" class="name">FORWARD</text><text x="747" y="278" text-anchor="middle" fill="#ffd2b8" font-size="14">удар · 280 мс</text>
+    <rect x="940" y="203" width="205" height="116" rx="18" class="state"/><text x="1042" y="247" text-anchor="middle" class="name">RETURNING</text><text x="1042" y="278" text-anchor="middle" class="time">280 мс</text>
+    <rect x="1235" y="203" width="205" height="116" rx="18" class="state"/><text x="1337" y="247" text-anchor="middle" class="name">COOLDOWN</text><text x="1337" y="278" text-anchor="middle" class="time">30 мс</text>
+  </g>
+  <path d="M260 261H350" stroke="#68b9f1" stroke-width="3" marker-end="url(#blueArrow)"/><text x="305" y="239" text-anchor="middle" class="edge">таймер</text>
+  <path d="M555 261H645" stroke="#ff8a45" stroke-width="3" marker-end="url(#orangeArrow)"/><text x="600" y="239" text-anchor="middle" class="edge">команда</text>
+  <path d="M850 261H940" stroke="#ff8a45" stroke-width="3" marker-end="url(#orangeArrow)"/><text x="895" y="239" text-anchor="middle" class="edge">280 мс</text>
+  <path d="M1145 261H1235" stroke="#68b9f1" stroke-width="3" marker-end="url(#blueArrow)"/><text x="1190" y="239" text-anchor="middle" class="edge">280 мс</text>
+  <path d="M1337 319V382H452V319" fill="none" stroke="#68b9f1" stroke-width="2.5" marker-end="url(#blueArrow)"/><text x="895" y="373" text-anchor="middle" fill="#b5dfff" font-size="14" font-weight="700">30 мс → READY · armed остаётся false</text>
+
+  <rect x="55" y="430" width="1070" height="145" rx="20" class="safety"/>
+  <path d="M86 459h38" stroke="#e57468" stroke-width="4" marker-end="url(#redArrow)"/><text x="144" y="465" fill="#ffd4d0" font-size="16" font-weight="700">STOP / тайм-аут / отключение клиента</text>
+  <text x="86" y="503" fill="#f4e3e1" font-size="15">Из любого этапа: motor PWM → 0, armed → false.</text>
+  <text x="86" y="532" fill="#e4b7b3" font-size="14">Если активен FORWARD: servo → 35°, затем RETURNING. Остальные таймеры продолжаются.</text>
+
+  <rect x="1170" y="430" width="375" height="145" rx="20" fill="#241f30" stroke="#8e79b1" stroke-width="2"/>
+  <text x="1200" y="466" fill="#d5c4ef" font-size="15" font-weight="700">FAULT · отдельно от цикла</text>
+  <text x="1200" y="503" fill="#d4cadd" font-size="14">Проблема инициализации / PWM</text>
+  <text x="1200" y="530" fill="#a99abb" font-size="14">hardwareOK=false → выходы отключены</text>
+
+  <text x="56" y="622" fill="#6f879b" font-size="13">STOP не возвращает автомат в BOOTING: прошивка снимает разрешение и безопасно завершает текущий цикл.</text>
+</svg>
