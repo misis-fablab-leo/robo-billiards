@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" role="img" aria-labelledby="title desc">
+<title id="title">Командный угол серво V5 во времени</title><desc id="desc">При FIRE прошивка сразу задаёт 130 градусов на 280 миллисекунд, затем задаёт 35 градусов. Следуют 280 миллисекунд возврата и 30 миллисекунд паузы.</desc>
+<defs><style>text{font-family:Arial,Helvetica,sans-serif;fill:#17262d}.h{font-size:24px;font-weight:bold}.s{font-size:15px;fill:#536466}.axis{stroke:#52676b;stroke-width:2}.grid{stroke:#d7dfdc;stroke-width:1}.cmd{fill:none;stroke:#286b8b;stroke-width:5}.phase{fill:#c85c2c;font-size:14px;font-weight:bold}</style></defs>
+<rect width="1000" height="520" fill="#f4f3ed"/><text x="60" y="52" class="h">Командный угол SG90 · V5</text><text x="60" y="80" class="s">Относительное время после FIRE · не измерение физического движения тяги</text>
+<path d="M110 135H910M110 225H910M110 315H910M110 405H910" class="grid"/><path d="M110 120V430M110 430H910" class="axis"/>
+<text x="78" y="140" class="s" text-anchor="end">130°</text><text x="78" y="410" class="s" text-anchor="end">35°</text>
+<path d="M110 405V135H465V405H910" class="cmd"/>
+<path d="M110 430V442M465 430V442M820 430V442M858 430V442" class="axis"/><text x="110" y="466" class="s" text-anchor="middle">0</text><text x="465" y="466" class="s" text-anchor="middle">280</text><text x="820" y="466" class="s" text-anchor="middle">560</text><text x="858" y="466" class="s" text-anchor="middle">590</text><text x="910" y="466" class="s" text-anchor="end">мс</text>
+<text x="290" y="122" class="phase" text-anchor="middle">FORWARD · 280 мс</text><text x="630" y="389" class="phase" text-anchor="middle">RETURNING · 280 мс</text><text x="838" y="355" class="phase" text-anchor="middle">ПАУЗА · 30 мс</text><text x="110" y="500" class="s">После 590 мс автомат переходит в READY. Сам сервопривод может двигаться медленнее заданной команды.</text></svg>

@@ -648,3 +648,29 @@ body{background:radial-gradient(circle at 16% -18%,#d1e5f3 0,transparent 34rem),
 .calibration-foot b{color:#236a9a}
 .how-it-works .caution{color:#77523e}
 }
+
+/* RoboCraft: neutral technical drawing palette */
+:root{color-scheme:light;--bg:#f4f3ed;--panel:#fff;--panel-hi:#f7f8f5;--line:#c8ceca;--ink:#17262d;--muted:#5e6c6d;--blue:#226b91;--blue-deep:#155375;--orange:#c85c2c;--red:#a94444;--green:#317853}
+html,body{background:var(--bg)}
+body{background:var(--bg);color:var(--ink)}
+.topbar{border-color:var(--line)}
+.mark{background:var(--blue);color:#fff;border-radius:4px}
+.tag,.tiny-chip{border-color:var(--line);border-radius:3px;color:var(--muted)}
+.eyebrow{color:var(--blue)}
+.intro h1 span{color:var(--orange)}
+.lede{color:#425456}
+.simulation-note,.phase-badge{background:#fff;border:1px solid var(--line);border-radius:4px}
+.console,.robot-card,.calibration,.signal-card{background:#fff;border:1px solid var(--line);border-radius:5px;box-shadow:none}
+.motor-card,.signal-state,.mechanism-mini{background:#f5f6f2;border-color:var(--line);border-radius:4px}
+.joystick{background:#eff3f2;box-shadow:none;border-color:#78909a}
+.axis{background:#89a1a733}.ring{border-color:#6d8b9866}.knob{background:var(--blue);border-color:#17485f;box-shadow:none}.knob i{background:#fff}
+.control-label,.card-kicker,.robot-card figcaption,.fineprint,.signal-state,.how-it-works>p,footer{color:var(--muted)}
+.motor-head b,.range-row b,.signal-state strong{color:var(--ink)}
+.motor-head small{color:var(--muted)}
+.meter{background:#e2e7e4}.meter i{background:var(--blue)}.motor-icon{background:var(--blue)}.motor-icon.orange{background:var(--orange)}
+.arm-row,.actions,.calibration-foot{border-color:var(--line)}
+.arm-button{background:#e4edf0;color:var(--blue-deep);border-color:#9bb2ba;border-radius:4px}
+.fire-button{background:var(--orange);border-radius:4px}.stop-button{border-radius:4px}
+.photo-annotations .callout rect{fill:#fffF;stroke-width:2}.photo-annotations .callout text{fill:#17262d}.photo-annotations .callout path{stroke:#226b91}.photo-annotations .callout circle{stroke:#fff}
+.phase-badge.armed{background:#e8f2eb}.phase-badge.driving,.phase-badge.fire{background:#fff0e8}
+@media(prefers-color-scheme:light){body{background:var(--bg)}.console,.robot-card,.calibration,.signal-card{background:#fff;box-shadow:none}.joystick{background:#eff3f2}.motor-card,.signal-card{background:#f5f6f2}}

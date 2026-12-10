@@ -1,52 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
-  <title id="title">Функциональные сигналы RoboBilliards V5</title>
-  <desc id="desc">Показаны Wi-Fi-команды, распиновка ESP32-C3, частоты PWM моторов и сервопривода, а также отдельная пометка о неизвестной силовой разводке.</desc>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0c1722"/><stop offset="1" stop-color="#172b3b"/></linearGradient>
-    <marker id="blueArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5 0 10z" fill="#68b9f1"/></marker>
-    <marker id="orangeArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5 0 10z" fill="#ff8a45"/></marker>
-    <marker id="grayArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5 0 10z" fill="#94a9bb"/></marker>
-    <style>text{font-family:Arial,Helvetica,sans-serif}.node{fill:#132536;stroke:#46647d;stroke-width:2}.small{font-size:14px}.pin{font-size:16px;font-weight:700;letter-spacing:.3px}.sub{fill:#9db1c1;font-size:14px}.title{fill:#f4f7fa;font-size:24px;font-weight:700}.tag{fill:#7290a8;font-size:12px;font-weight:700;letter-spacing:1.6px}</style>
-  </defs>
-  <rect width="1600" height="900" rx="30" fill="url(#bg)"/>
-  <text x="56" y="60" fill="#f07836" font-size="15" font-weight="700" letter-spacing="3">03 / СИГНАЛЫ</text>
-  <text x="56" y="105" fill="#f4f7fa" font-size="31" font-weight="700">Команда → GPIO → привод</text>
-  <text x="1540" y="65" fill="#91a8ba" font-size="14" text-anchor="end">Прошивка RoboBilliards V5</text>
-  <path d="M54 132H1544" stroke="#344b5e"/>
-
-  <g>
-    <rect x="55" y="201" width="270" height="188" rx="22" class="node"/>
-    <circle cx="111" cy="257" r="24" fill="#183755" stroke="#68b9f1" stroke-width="2"/><path d="M97 258a16 16 0 0 1 28 0M101 263a11 11 0 0 1 20 0M107 268a5 5 0 0 1 8 0" fill="none" stroke="#d7efff" stroke-width="2"/><circle cx="111" cy="273" r="2.5" fill="#d7efff"/>
-    <text x="151" y="255" fill="#f3f7fa" class="title">Телефон</text><text x="84" y="319" fill="#a8d7ff" font-size="15" font-weight="700">HTTP 80 · WebSocket 81</text><text x="84" y="353" fill="#91a8ba" class="small">команды и телеметрия</text>
-
-    <rect x="430" y="168" width="430" height="482" rx="25" fill="#153554" stroke="#68b9f1" stroke-width="3"/>
-    <rect x="464" y="197" width="362" height="55" rx="12" fill="#1d466c"/><text x="493" y="232" fill="#f5f8fa" font-size="23" font-weight="700">ESP32-C3 Super Mini</text>
-    <text x="471" y="295" fill="#83c9ff" class="tag">МОТОРНЫЕ PWM · 5 кГЦ · 8 БИТ</text>
-    <rect x="470" y="318" width="350" height="55" rx="12" fill="#10283d" stroke="#426782"/><text x="494" y="352" fill="#f3f7fa" class="pin">Левое: GPIO 21 / 20</text>
-    <rect x="470" y="390" width="350" height="55" rx="12" fill="#10283d" stroke="#426782"/><text x="494" y="424" fill="#f3f7fa" class="pin">Правое: GPIO 10 / 9</text>
-    <text x="471" y="485" fill="#ffb27f" class="tag">СЕРВО PWM · 50 ГЦ · 14 БИТ</text>
-    <rect x="470" y="508" width="350" height="64" rx="12" fill="#33271f" stroke="#d27a49"/><text x="494" y="538" fill="#fff2e9" class="pin">GPIO 5 и GPIO 6</text><text x="494" y="559" fill="#d6ae96" font-size="13">одинаковые сигналы на двух разъёмах</text>
-    <text x="471" y="616" fill="#a7bac8" font-size="13">V5 пишет оба выхода; подключают один SG90.</text>
-
-    <rect x="1015" y="206" width="270" height="190" rx="22" class="node"/>
-    <rect x="1050" y="241" width="52" height="52" rx="8" fill="#263a4d" stroke="#7891a5"/><path d="M1060 250h32v34h-32zM1065 257h22m-22 8h22m-22 8h15" stroke="#bed0dd" stroke-width="2" fill="none"/>
-    <text x="1120" y="258" fill="#f3f7fa" font-size="23" font-weight="700">TC1508</text><text x="1050" y="327" fill="#9db1c1" font-size="15">двухканальный H-мост</text><text x="1050" y="357" fill="#9db1c1" font-size="14">направление + duty цикла</text>
-    <rect x="1350" y="174" width="198" height="128" rx="22" class="node"/><circle cx="1397" cy="218" r="24" fill="#17283a" stroke="#68b9f1" stroke-width="2"/><text x="1436" y="218" fill="#f3f7fa" font-size="18" font-weight="700">N20 · L</text><text x="1376" y="267" fill="#a8d7ff" font-size="13">моторный канал 1</text>
-    <rect x="1350" y="332" width="198" height="128" rx="22" class="node"/><circle cx="1397" cy="376" r="24" fill="#17283a" stroke="#68b9f1" stroke-width="2"/><text x="1436" y="376" fill="#f3f7fa" font-size="18" font-weight="700">N20 · R</text><text x="1376" y="425" fill="#a8d7ff" font-size="13">моторный канал 2</text>
-
-    <rect x="1015" y="520" width="533" height="128" rx="22" fill="#33271f" stroke="#d27a49" stroke-width="2"/><circle cx="1069" cy="574" r="29" fill="#493225" stroke="#ff8a45" stroke-width="2"/><path d="M1069 574l13-14" stroke="#fff0e7" stroke-width="5" stroke-linecap="round"/><circle cx="1069" cy="574" r="5" fill="#ff8a45"/><text x="1120" y="566" fill="#fff3eb" font-size="22" font-weight="700">SG90</text><text x="1120" y="598" fill="#ffb27f" font-size="15">35° → 130° · 280 / 280 / 30 мс</text><text x="1120" y="625" fill="#d6ae96" font-size="13">команда угла, не датчик положения</text>
-  </g>
-
-  <path d="M325 256H430" stroke="#68b9f1" stroke-width="3" marker-end="url(#blueArrow)"/><path d="M430 278H325" stroke="#68b9f1" stroke-width="3" marker-end="url(#blueArrow)"/><text x="377" y="241" fill="#a8d7ff" font-size="13" text-anchor="middle">команды</text><text x="377" y="302" fill="#a8d7ff" font-size="13" text-anchor="middle">телеметрия</text>
-  <path d="M860 339H1015" stroke="#68b9f1" stroke-width="4" marker-end="url(#blueArrow)"/><text x="937" y="321" fill="#a8d7ff" font-size="13" text-anchor="middle">4 × GPIO</text>
-  <path d="M1285 248H1350" stroke="#68b9f1" stroke-width="4" marker-end="url(#blueArrow)"/>
-  <path d="M1285 352H1318V396H1350" fill="none" stroke="#68b9f1" stroke-width="4" marker-end="url(#blueArrow)"/>
-  <path d="M860 540H1015" stroke="#ff8a45" stroke-width="4" marker-end="url(#orangeArrow)"/><text x="937" y="522" fill="#ffb27f" font-size="13" text-anchor="middle">2 × PWM</text>
-
-  <rect x="55" y="714" width="1490" height="126" rx="20" fill="#111e2a" stroke="#526a7d" stroke-width="1.5"/>
-  <path d="M85 744h38" stroke="#68b9f1" stroke-width="4"/><text x="137" y="750" fill="#dce7ed" font-size="14">управляющие сигналы / PWM</text>
-  <path d="M440 744h38" stroke="#ff8a45" stroke-width="4"/><text x="492" y="750" fill="#dce7ed" font-size="14">сигнал сервопривода</text>
-  <text x="85" y="790" fill="#ffb27f" font-size="15" font-weight="700">ПИТАНИЕ — ОТДЕЛЬНЫЙ ВОПРОС</text>
-  <text x="370" y="790" fill="#9db1c1" font-size="14">В комплектном ТЗ перечислен DC-DC 12→5 В; тип аккумулятора, силовые шины и разводка платы здесь не предполагаются.</text>
-  <text x="56" y="875" fill="#6f879b" font-size="12">GPIO и тайминги взяты из исходника V5. Линии показывают функциональные связи, а не физическую схему платы.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+<title id="title">Функциональные связи RoboCraft V5</title><desc id="desc">Поток команд от оператора по Wi-Fi к ESP32-C3, далее PWM-сигналы к TC1508 и SG90. Силовая разводка и напряжения не показаны.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5 0 10z" fill="#286b8b"/></marker><style>text{font-family:Arial,Helvetica,sans-serif;fill:#17262d}.title{font-size:30px;font-weight:700}.node{fill:#fff;stroke:#87999b;stroke-width:2}.head{font-size:22px;font-weight:700}.body{font-size:16px}.small{font-size:14px;fill:#536466}.sig{stroke:#286b8b;stroke-width:3;fill:none;marker-end:url(#arrow)}.orange{stroke:#c85c2c}.tag{fill:#f4f3ed;stroke:#c8ceca;stroke-width:1}</style></defs>
+<rect width="1200" height="700" fill="#f4f3ed"/>
+<text x="52" y="58" class="title">Сигналы и исполнительные узлы · V5</text>
+<text x="52" y="88" class="small">Функциональная схема по прошивке. Силовая разводка платы здесь не предполагается.</text>
+<rect x="55" y="245" width="205" height="135" rx="4" class="node"/><text x="78" y="285" class="head">Оператор</text><text x="78" y="319" class="body">Телефон / браузер</text><text x="78" y="349" class="small">HTTP · WebSocket</text>
+<rect x="375" y="190" width="300" height="245" rx="4" class="node"/><text x="408" y="233" class="head">ESP32-C3</text><text x="408" y="269" class="body">радиальный deadzone</text><text x="408" y="298" class="body">экспонента · микшер</text><text x="408" y="327" class="body">ограничение PWM</text><text x="408" y="351" class="small">GPIO-сигналы к TC1508</text><text x="408" y="373" class="small">GPIO · LEDC</text>
+<rect x="800" y="138" width="340" height="180" rx="4" class="node"/><text x="830" y="177" class="head">TC1508</text><text x="830" y="208" class="body">Два канала H-моста</text><text x="830" y="240" class="small">сигналы входов моторов</text><path d="M936 318v47h-58v35" class="sig"/><path d="M1004 318v47h58v35" class="sig"/>
+<rect x="800" y="405" width="155" height="118" rx="4" class="node"/><text x="824" y="447" class="head">Левый N20</text><text x="824" y="480" class="small">колесо</text><rect x="985" y="405" width="155" height="118" rx="4" class="node"/><text x="1009" y="447" class="head">Правый N20</text><text x="1009" y="480" class="small">колесо</text>
+<path d="M675 253H800" class="sig"/>
+<rect x="800" y="565" width="340" height="80" rx="4" class="node"/><text x="824" y="596" class="body">SG90 · сервопривод</text><text x="824" y="623" class="small">один физический серво на GPIO 5 или 6</text><path d="M675 373H735v232h65" class="sig orange"/>
+<rect x="55" y="490" width="620" height="155" rx="4" class="tag"/><text x="78" y="525" class="head">PWM из исходника V5</text><text x="78" y="559" class="body">GPIO 21 / 20 · левый мотор · 5 кГц · 8 бит</text><text x="78" y="588" class="body">GPIO 10 / 9 · правый мотор · 5 кГц · 8 бит</text><text x="78" y="617" class="body">GPIO 5 / 6 · SG90 · 50 Гц · 14 бит</text>
+<text x="55" y="675" class="small">Питание, напряжения и трассировка не изображены: они не подтверждены измерениями.</text>
 </svg>
