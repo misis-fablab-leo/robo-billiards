@@ -2,6 +2,8 @@
 
 ### Робот для игры в бильярд
 
+## [📄 Финальный PDF-отчёт RoboCraft](report/RoboCraft_Report.pdf)
+
 НИТУ МИСИС · Прикладная электроника и программирование
 
 ![Собранный робот RoboCraft](docs/assets/robot-hero.jpg)
