@@ -2,7 +2,11 @@
 
 ### Робот для игры в бильярд
 
-## [📄 Финальный PDF-отчёт RoboCraft](report/RoboCraft_Report.pdf)
+## Индивидуальные отчёты
+
+- Нуриев Леонид — [PDF](report/Nuriev_Report.pdf)
+- Жданов Илья — [PDF](report/Zhdanov_Report.pdf)
+- Романов Алексей — [PDF](report/Romanov_Report.pdf)
 
 НИТУ МИСИС · Прикладная электроника и программирование
 
